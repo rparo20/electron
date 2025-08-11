@@ -1,0 +1,11 @@
+{"timestamp": "2025-08-10T16:46:04.944304", "level": "INFO", "message": "Started server process [62150]", "module": "server", "function": "_serve", "line": 84}
+{"timestamp": "2025-08-10T16:46:04.944379", "level": "INFO", "message": "Waiting for application startup.", "module": "on", "function": "startup", "line": 48}
+{"timestamp": "2025-08-10T16:46:04.944504", "level": "INFO", "message": "AI 백엔드 서버 시작중...", "module": "main", "function": "lifespan", "line": 113}
+{"timestamp": "2025-08-10T16:46:04.944614", "level": "INFO", "message": "모델 로딩 시작: /Users/keun/project/bati-chat-front-electron/electron-app/dist/mac-arm64/Bati Chat.app/Contents/Resources/backend/models/Qwen3-0.6B-Q8_0.gguf", "module": "main", "function": "load_model", "line": 88}
+{"timestamp": "2025-08-10T16:46:05.146373", "level": "INFO", "message": "모델 로딩 완료!", "module": "main", "function": "load_model", "line": 101}
+{"timestamp": "2025-08-10T16:46:05.146486", "level": "INFO", "message": "Application startup complete.", "module": "on", "function": "startup", "line": 62}
+{"timestamp": "2025-08-10T16:46:05.287929", "level": "INFO", "message": "Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)", "module": "server", "function": "_log_started_message", "line": 216}
+{"timestamp": "2025-08-10T16:46:06.297621", "level": "INFO", "message": "127.0.0.1:49301 - \"GET /health HTTP/1.1\" 200", "module": "httptools_impl", "function": "send", "line": 476}
+{"timestamp": "2025-08-10T16:46:09.996025", "level": "INFO", "message": "127.0.0.1:49312 - \"GET /docs HTTP/1.1\" 200", "module": "httptools_impl", "function": "send", "line": 476}
+{"timestamp": "2025-08-10T16:46:10.043039", "level": "INFO", "message": "127.0.0.1:49312 - \"GET /openapi.json HTTP/1.1\" 200", "module": "httptools_impl", "function": "send", "line": 476}
+{"timestamp": "2025-08-10T16:46:15.370115", "level": "INFO", "message": "127.0.0.1:49317 - \"POST /v1/chat/completions HTTP/1.1\" 200", "module": "httptools_impl", "function": "send", "line": 476}

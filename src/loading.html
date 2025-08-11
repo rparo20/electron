@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bati Chat - AI 로딩중</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+
+        .loading-container {
+            text-align: center;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ffd89b 0%, #19547b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5)); }
+            to { filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.8)); }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 2rem;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid #fff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            min-height: 1.5rem;
+        }
+
+        .progress-bar {
+            width: 300px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 0 auto 2rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ffd89b 0%, #19547b 100%);
+            border-radius: 3px;
+            width: 0%;
+            animation: progress 15s ease-in-out forwards;
+        }
+
+        @keyframes progress {
+            0% { width: 0%; }
+            20% { width: 30%; }
+            50% { width: 60%; }
+            80% { width: 85%; }
+            100% { width: 100%; }
+        }
+
+        .status-list {
+            text-align: left;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            max-width: 350px;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            opacity: 0.5;
+            transition: opacity 0.3s ease;
+        }
+
+        .status-item.active {
+            opacity: 1;
+            color: #ffd89b;
+        }
+
+        .status-item.completed {
+            opacity: 0.7;
+        }
+
+        .status-icon {
+            width: 16px;
+            height: 16px;
+            margin-right: 10px;
+            border: 2px solid currentColor;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .status-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 6px;
+            height: 6px;
+            background: currentColor;
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .status-item.active .status-icon::after,
+        .status-item.completed .status-icon::after {
+            opacity: 1;
+        }
+
+        .background-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-circle:nth-child(1) {
+            width: 60px;
+            height: 60px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-circle:nth-child(2) {
+            width: 40px;
+            height: 40px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+
+        .floating-circle:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            top: 80%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .version-info {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-animation">
+        <div class="floating-circle"></div>
+        <div class="floating-circle"></div>
+        <div class="floating-circle"></div>
+    </div>
+
+    <div class="loading-container">
+        <div class="logo">🤖 Bati Chat</div>
+        <div class="subtitle">AI 어시스턴트 준비 중...</div>
+        
+        <div class="loading-spinner"></div>
+        
+        <div class="loading-text" id="loading-text">AI 모델을 로딩하고 있습니다...</div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+        
+        <div class="status-list">
+            <div class="status-item active" id="status-backend">
+                <div class="status-icon"></div>
+                <span>AI 백엔드 서버 시작</span>
+            </div>
+            <div class="status-item" id="status-model">
+                <div class="status-icon"></div>
+                <span>Qwen AI 모델 로딩</span>
+            </div>
+            <div class="status-item" id="status-frontend">
+                <div class="status-icon"></div>
+                <span>채팅 인터페이스 준비</span>
+            </div>
+            <div class="status-item" id="status-ready">
+                <div class="status-icon"></div>
+                <span>AI 채팅 준비 완료</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="version-info">
+        Bati Chat v1.0.0 - 완전 독립형 AI 채팅 데스크톱 앱
+    </div>
+
+    <script>
+        const loadingTexts = [
+            "AI 백엔드 서버를 시작하고 있습니다...",
+            "Qwen AI 모델을 메모리에 로딩 중...",
+            "채팅 인터페이스를 준비하고 있습니다...",
+            "모든 시스템 점검 중...",
+            "AI 채팅이 곧 준비됩니다!"
+        ];
+        
+        let currentTextIndex = 0;
+        let currentStatusIndex = 0;
+        const loadingTextElement = document.getElementById('loading-text');
+        const statusItems = document.querySelectorAll('.status-item');
+        
+        // 로딩 텍스트 순환
+        function updateLoadingText() {
+            loadingTextElement.style.opacity = '0';
+            setTimeout(() => {
+                loadingTextElement.textContent = loadingTexts[currentTextIndex];
+                loadingTextElement.style.opacity = '1';
+                currentTextIndex = (currentTextIndex + 1) % loadingTexts.length;
+            }, 300);
+        }
+        
+        // 상태 아이템 업데이트
+        function updateStatusItems() {
+            if (currentStatusIndex > 0) {
+                statusItems[currentStatusIndex - 1].className = 'status-item completed';
+            }
+            if (currentStatusIndex < statusItems.length) {
+                statusItems[currentStatusIndex].className = 'status-item active';
+                currentStatusIndex++;
+            }
+        }
+        
+        // 3초마다 로딩 텍스트 변경
+        setInterval(updateLoadingText, 3000);
+        
+        // 4초마다 상태 업데이트
+        setInterval(updateStatusItems, 4000);
+        
+        // 로딩 텍스트 부드러운 전환 효과
+        loadingTextElement.style.transition = 'opacity 0.3s ease';
+    </script>
+</body>
+</html>

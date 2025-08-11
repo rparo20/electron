@@ -47,6 +47,14 @@
       {
         "from": "../chat",
         "to": "."
+      },
+      {
+        "from": "../chat-api/dist/bati-chat-backend",
+        "to": "backend/bati-chat-backend"
+      },
+      {
+        "from": "../chat-api/models",
+        "to": "backend/models"
       }
     ],
     "mac": {
